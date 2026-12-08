@@ -20,23 +20,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # 关键：必须拉取全量历史，否则推送时会报错
+          fetch-depth: 0   # 关键：必须拉取全量历史
 
       - name: Setup SSH for Gitee
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.GITEE_RSA_PRIVATE_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
-          # 跳过首次连接 Gitee 的主机指纹确认
           ssh-keyscan gitee.com >> ~/.ssh/known_hosts
 
       - name: Push to Gitee
         run: |
-          # 添加 Gitee 远程仓库
           git remote add gitee git@gitee.com:${{ secrets.GITEE_OWNER }}/${{ github.event.repository.name }}.git
-          # 推送所有分支
           git push gitee --all
-          # 推送所有标签
           git push gitee --tags
 
   # ---------- Release + 附件 ----------
@@ -44,18 +40,26 @@ jobs:
     if: github.event_name == 'release'
     runs-on: ubuntu-latest
     steps:
+      - name: Setup SSH for Gitee
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.GITEE_RSA_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan gitee.com >> ~/.ssh/known_hosts
+
       - name: Wait for tag on Gitee
         env:
-          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           OWNER: ${{ secrets.GITEE_OWNER }}
           REPO: ${{ github.event.repository.name }}
           TAG: ${{ github.event.release.tag_name }}
         run: |
           for i in $(seq 1 12); do
-            code=$(curl -s -o /dev/null -w "%{http_code}" \
-              "https://gitee.com/api/v5/repos/$OWNER/$REPO/tags/$TAG?access_token=$GITEE_TOKEN")
-            if [ "$code" = "200" ]; then echo "tag ready"; exit 0; fi
-            echo "tag not ready ($code), retry $i/12..."; sleep 15
+            # 用原生 git 查远程标签，比 API 靠谱一万倍
+            if git ls-remote --tags "git@gitee.com:$OWNER/$REPO.git" "refs/tags/$TAG" | grep -q "$TAG"; then
+              echo "tag ready"
+              exit 0
+            fi
+            echo "tag not ready, retry $i/12..."; sleep 15
           done
           echo "::error::tag $TAG not found on Gitee after 3 minutes"; exit 1
 
