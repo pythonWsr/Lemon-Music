@@ -12,18 +12,32 @@ permissions:
   contents: read
 
 jobs:
-  # ---------- 源码 + 标签 ----------
+  # ---------- 源码 + 标签 (原生脚本，极速同步) ----------
   sync-code:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - name: Mirror branches and tags to Gitee
-        uses: wearerequired/git-mirror-action@master
-        env:
-          SSH_PRIVATE_KEY: ${{ secrets.GITEE_RSA_PRIVATE_KEY }}
+      - name: Checkout code
+        uses: actions/checkout@v4
         with:
-          source-repo: "git@github.com:${{ github.repository }}.git"
-          destination-repo: "git@gitee.com:${{ secrets.GITEE_OWNER }}/${{ github.event.repository.name }}.git"
+          fetch-depth: 0   # 关键：必须拉取全量历史，否则推送时会报错
+
+      - name: Setup SSH for Gitee
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.GITEE_RSA_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          # 跳过首次连接 Gitee 的主机指纹确认
+          ssh-keyscan gitee.com >> ~/.ssh/known_hosts
+
+      - name: Push to Gitee
+        run: |
+          # 添加 Gitee 远程仓库
+          git remote add gitee git@gitee.com:${{ secrets.GITEE_OWNER }}/${{ github.event.repository.name }}.git
+          # 推送所有分支
+          git push gitee --all
+          # 推送所有标签
+          git push gitee --tags
 
   # ---------- Release + 附件 ----------
   sync-release:
@@ -56,6 +70,7 @@ jobs:
         run: |
           set -euo pipefail
 
+          # 1. 读 GitHub Release 元信息
           gh release view "$TAG" --repo "$GH_REPO" \
             --json name,body,isPrerelease > rel.json
           NAME=$(jq -r '.name // empty' rel.json)
@@ -63,9 +78,11 @@ jobs:
           BODY=$(jq -r '.body // ""' rel.json)
           PRE=$(jq -r '.isPrerelease' rel.json)
 
+          # 2. 查 Gitee 上是否已有同 tag 的 Release
           RID=$(curl -s "https://gitee.com/api/v5/repos/$OWNER/$REPO/releases/tags/$TAG?access_token=$GITEE_TOKEN" \
             | jq -r '.id // empty')
 
+          # 3. 没有就创建
           if [ -z "$RID" ]; then
             RESP=$(curl -s -X POST "https://gitee.com/api/v5/repos/$OWNER/$REPO/releases" \
               -d "access_token=$GITEE_TOKEN" \
@@ -82,6 +99,7 @@ jobs:
             echo "Gitee release already exists id=$RID, skip create"
           fi
 
+          # 4. 下载附件并上传
           mkdir -p ./dl
           gh release download "$TAG" --repo "$GH_REPO" --dir ./dl || true
           shopt -s nullglob
