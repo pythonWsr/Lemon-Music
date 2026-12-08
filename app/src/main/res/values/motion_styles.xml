@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+  <!-- 居中弹窗：淡入 + 轻微上移（Cirro 风格平滑过渡） -->
+  <style name="DialogMotionAnimation">
+    <item name="android:windowEnterAnimation">@anim/dialog_enter</item>
+    <item name="android:windowExitAnimation">@anim/dialog_exit</item>
+  </style>
+
+  <!-- 底部面板：上滑进入、下滑退出 -->
+  <style name="SheetMotionAnimation">
+    <item name="android:windowEnterAnimation">@anim/sheet_enter</item>
+    <item name="android:windowExitAnimation">@anim/sheet_exit</item>
+  </style>
+
+</resources>

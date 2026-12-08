@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== 品牌主色（浅色） ===== -->
+    <color name="colorPrimary">#FF8B5CF6</color>
+    <color name="colorPrimaryVariant">#FF6D28D9</color>
+    <color name="colorOnPrimary">#FFFFFFFF</color>
+    <color name="colorSecondary">#FF03DAC5</color>
+    <color name="colorSecondaryVariant">#FF018786</color>
+    <color name="colorOnSecondary">#FF000000</color>
+
+    <!-- ===== 分层背景（浅色：base 偏暖裸，卡片/面板抬亮） ===== -->
+    <!-- 底层窗口 / 页面背景 -->
+    <color name="window_background">#FFF2ECE7</color>
+    <!-- 卡片 / 普通表面 -->
+    <color name="surface">#FFFFFFFF</color>
+    <!-- 浮层面板：弹窗、半屏抽屉、顶部栏（比 base 亮） -->
+    <color name="surface_elevated">#FFFFFFFF</color>
+    <!-- 次级表面：列表槽位、按钮底 -->
+    <color name="surface_variant">#FFF3EAE4</color>
+
+    <!-- ===== 文字（浅色） ===== -->
+    <color name="on_surface">#FF1C1C1C</color>
+    <color name="on_surface_secondary">#FF5F5650</color>
+
+    <!-- ===== 分割线 / 描边 ===== -->
+    <color name="divider">#14000000</color>
+    <color name="card_stroke">#FFB388FF</color>
+
+    <!-- 图片压暗遮罩：浅色不压暗（透明） -->
+    <color name="image_overlay">#00000000</color>
+
+    <!-- ===== 旧别名（兼容既有代码与布局引用） ===== -->
+    <color name="background">@color/window_background</color>
+    <color name="text_primary">@color/on_surface</color>
+    <color name="text_secondary">@color/on_surface_secondary</color>
+</resources>

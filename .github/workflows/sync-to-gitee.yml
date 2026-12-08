@@ -1,0 +1,95 @@
+name: Sync to Gitee
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # ---------- 源码 + 标签 ----------
+  sync-code:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirror branches and tags to Gitee
+        uses: wearerequired/git-mirror-action@master
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.GITEE_RSA_PRIVATE_KEY }}
+        with:
+          source-repo: "git@github.com:${{ github.repository }}.git"
+          destination-repo: "git@gitee.com:${{ secrets.GITEE_OWNER }}/${{ github.event.repository.name }}.git"
+
+  # ---------- Release + 附件 ----------
+  sync-release:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for tag on Gitee
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          OWNER: ${{ secrets.GITEE_OWNER }}
+          REPO: ${{ github.event.repository.name }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" \
+              "https://gitee.com/api/v5/repos/$OWNER/$REPO/tags/$TAG?access_token=$GITEE_TOKEN")
+            if [ "$code" = "200" ]; then echo "tag ready"; exit 0; fi
+            echo "tag not ready ($code), retry $i/12..."; sleep 15
+          done
+          echo "::error::tag $TAG not found on Gitee after 3 minutes"; exit 1
+
+      - name: Sync release metadata and assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          OWNER: ${{ secrets.GITEE_OWNER }}
+          REPO: ${{ github.event.repository.name }}
+          TAG: ${{ github.event.release.tag_name }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          gh release view "$TAG" --repo "$GH_REPO" \
+            --json name,body,isPrerelease > rel.json
+          NAME=$(jq -r '.name // empty' rel.json)
+          [ -z "$NAME" ] && NAME="$TAG"
+          BODY=$(jq -r '.body // ""' rel.json)
+          PRE=$(jq -r '.isPrerelease' rel.json)
+
+          RID=$(curl -s "https://gitee.com/api/v5/repos/$OWNER/$REPO/releases/tags/$TAG?access_token=$GITEE_TOKEN" \
+            | jq -r '.id // empty')
+
+          if [ -z "$RID" ]; then
+            RESP=$(curl -s -X POST "https://gitee.com/api/v5/repos/$OWNER/$REPO/releases" \
+              -d "access_token=$GITEE_TOKEN" \
+              -d "tag_name=$TAG" \
+              --data-urlencode "name=$NAME" \
+              --data-urlencode "body=$BODY" \
+              -d "prerelease=$PRE")
+            RID=$(echo "$RESP" | jq -r '.id // empty')
+            if [ -z "$RID" ]; then
+              echo "::error::create release failed: $RESP"; exit 1
+            fi
+            echo "created Gitee release id=$RID"
+          else
+            echo "Gitee release already exists id=$RID, skip create"
+          fi
+
+          mkdir -p ./dl
+          gh release download "$TAG" --repo "$GH_REPO" --dir ./dl || true
+          shopt -s nullglob
+          for f in ./dl/*; do
+            echo "uploading: $(basename "$f")"
+            curl -s -X POST \
+              "https://gitee.com/api/v5/repos/$OWNER/$REPO/releases/$RID/attach_files" \
+              -F "access_token=$GITEE_TOKEN" \
+              -F "file=@$f"
+            echo
+          done

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <!-- ==================== 显示 ==================== -->
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="显示"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_liquid_glass"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="液态玻璃管理"
+            android:textAllCaps="false"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <!-- ==================== 功能 ==================== -->
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="功能"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_playlist_mode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="歌单模式（API 听歌 / 网易云账号听歌）"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_vocal_separation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="MDX-Net 人声分离校准：关闭"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_dhcfe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="走丢儿童˃̣̣̥᷄⌓˂̣̣̥᷅"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_fxcjd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="永远缅怀革命先烈꒰(⌯˃̶̥̆д˂̶̥̥̥̆ ू)꒱"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_view_builtin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="开发人员::ೖ(⑅σ̑ᴗσ̑)ೖ::"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_about"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="关于应用(｡◕ˇ∀ˇ◕)"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_donate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="捐赠ஐ٩(๑´ᵕ`)۶ஐ"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_donor_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="捐赠名单ଘ(੭ˊᵕˋ)੭✩"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_gay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="主题ฅ՞•ﻌ•՞ฅ"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_mynoisgay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="更新日志ฅ՞•ﻌ•՞ฅ"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_deepseek_test"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="DeepSeek AI 测试"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_audio_convert"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="音频格式转换"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_qr_generator"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="二维码生成器"
+            android:textSize="16sp"
+            android:layout_marginBottom="12dp"
+            app:cornerRadius="12dp" />
+
+    </LinearLayout>
+</ScrollView>

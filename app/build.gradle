@@ -1,0 +1,63 @@
+
+plugins {
+    id 'com.android.application'
+    
+}
+
+android {
+    namespace 'com.vkbivp'
+    compileSdk 33
+    
+    defaultConfig {
+        applicationId "com.vkbivp"
+        minSdk 23
+        targetSdk 33
+        versionCode 3
+        versionName "1.4.1beta"
+        
+        vectorDrawables { 
+            useSupportLibrary true
+        }
+        ndk {
+            // 工程现有的 shadowhook/smoothyourself 也只有 arm64；MDX 运行库同样只放 arm64
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    aaptOptions {
+        // ONNX 模型不要压缩，C API 直接按文件路径读取
+        noCompress 'onnx'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        viewBinding true
+        
+    }
+    
+}
+
+dependencies {
+
+
+    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+    implementation("com.google.android.material:material:1.9.0")
+    implementation("androidx.appcompat:appcompat:1.6.1")
+    implementation("androidx.palette:palette:1.0.0")
+    implementation files('libs/smoothyourself.jar')
+    implementation files('libs/zxing-core.jar')
+    implementation files('libs/jna-5.13.0.jar')
+  //  implementation("com.oplus.pantanal:seedling-core:2.0.0")
+    
+}

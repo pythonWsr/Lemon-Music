@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ================= 网络权限 ================= -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- ================= 存储权限 ================= -->
+    <!-- Android 10 (API 29) 及以上的全文件访问权限 -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
+    <!-- Android 13 (API 33) 及以上的细粒度媒体权限 -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <!-- Android 12 (API 32) 及以下的传统存储权限 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+
+    <!-- ================= 前台服务与通知 ================= -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" /> <!-- Android 13+ 通知权限 -->
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="com.oppo.permission.OPPO_COMPONENT_SAFE" />
+
+    <!-- ================= 悬浮窗与录音 ================= -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <application
+        android:name=".App"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher_dfasb"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:requestLegacyExternalStorage="true"
+        android:usesCleartextTraffic="true">
+
+        <!-- 启动入口：HomeActivity，并配置快捷方式 -->
+        <activity
+            android:name=".HomeActivity"
+            android:exported="true">
+            <!-- 快捷方式 -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 设置页面 -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false" />
+
+        <!-- 引导页面 -->
+        <activity
+            android:name=".OnboardingActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+
+        <!-- 修改账号 -->
+        <activity
+            android:name=".ModifyAccountActivity"
+            android:theme="@style/AppTheme" />
+
+        <!-- 开源协议 -->
+        <activity
+            android:name=".OpenSourceActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+
+        <!-- 登录注册 -->
+        <activity
+            android:name=".LoginRegisterActivity"
+            android:theme="@style/AppTheme" />
+
+        <!-- 新播放器界面 -->
+        <activity
+            android:name=".Player2Activity"
+            android:exported="false" />
+
+        <!-- 悬浮窗服务 -->
+        <service
+            android:name=".FloatingMusicService"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- 歌词服务 -->
+        <service
+            android:name=".LyricService"
+            android:exported="false" />
+
+        <!-- SmoothYourself HWUI 性能探针（独立 :smooth_profile 进程；仅 Android 10+ 由代码门控启用） -->
+        <service
+            android:name="dev.smoothyourself.HwuiProbeService"
+            android:exported="false"
+            android:process=":smooth_profile" />
+    </application>
+</manifest>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="220dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#CC333333"
+    android:padding="10dp">
+
+    <TextView
+        android:text="圆圈设置"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:layout_gravity="center"/>
+
+    <ProgressBar
+        android:id="@+id/settings_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:max="1000"
+        android:progress="0"
+        android:layout_marginTop="4dp"/>
+
+    <TextView
+        android:text="大小"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"/>
+
+    <SeekBar
+        android:id="@+id/seek_size"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="400"
+        android:progress="200"/>
+
+    <TextView
+        android:text="颜色"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"/>
+
+    <LinearLayout
+        android:id="@+id/color_container"
+        android:orientation="horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <TextView
+        android:text="形状"
+        android:textColor="#FFFFFF"
+        android:textSize="12sp"/>
+
+    <LinearLayout
+        android:id="@+id/shape_container"
+        android:orientation="horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <Button
+        android:id="@+id/btn_close_settings"
+        android:text="关闭"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

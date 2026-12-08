@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">柠檬音乐</string>
+    <string name="shortcut_play_now_short">马上听歌</string>
+    <string name="shortcut_play_now_long">立即开始听歌</string>
+</resources>

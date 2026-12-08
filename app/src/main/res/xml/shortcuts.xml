@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="play_now"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_play"
+        android:shortcutShortLabel="@string/shortcut_play_now_short"
+        android:shortcutLongLabel="@string/shortcut_play_now_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.vkbivp"
+            android:targetClass="com.vkbivp.HomeActivity" />
+    </shortcut>
+</shortcuts>

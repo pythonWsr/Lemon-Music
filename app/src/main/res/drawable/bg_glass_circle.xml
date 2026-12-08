@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <!-- 毛玻璃按钮：半透明白底 + 细高光描边，不做液态折射 -->
+    <solid android:color="#33FFFFFF" />
+    <stroke
+        android:width="1dp"
+        android:color="#55FFFFFF" />
+</shape>

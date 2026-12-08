@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/window_background">
+
+    <!-- 可滚动内容区 -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="意见"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/on_surface"
+                android:layout_marginBottom="16dp" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="开发者长期保持在线状态，如果想要添加功能的话，可以尝试添加开发者的QQ2334389407,我会听意见来进行改进的,遇到很难的功能，如果想要加入，我们就联系开发者，目前我们还没有成立工作室logo和工作室,如果想使用这款软件的教程,设置底下热歌榜的酷狗歌手不能看,只有网易歌曲榜能看,设置底下的酷狗音乐,就是酷狗的搜索，你只要输入你想要的歌曲名称就行,主页面就是主页面下方放大镜图标按钮，点击然后输入你想要的歌曲名,然后添加到列表就行了"
+                android:textSize="16sp"
+                android:textColor="@color/on_surface_secondary"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginBottom="24dp" />
+
+            <!-- 底部占位，避免被按钮遮挡 -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="80dp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 底部导航按钮（上一页 / 下一页） -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingBottom="24dp">
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_back"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:backgroundTint="@color/colorPrimary"
+            app:borderWidth="0dp"
+            app:elevation="2dp"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="上一页" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_next"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:backgroundTint="@color/colorPrimary"
+            app:borderWidth="0dp"
+            app:elevation="2dp"
+            android:src="@drawable/ic_arrow_forward"
+            android:contentDescription="下一页" />u
+    </LinearLayout>
+</FrameLayout>

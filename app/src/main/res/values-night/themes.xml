@@ -1,0 +1,25 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <!-- Base application theme. DayNight：颜色按 values-night 变体解析 -->
+  <style name="Base.AppTheme" parent="Theme.Material3.DayNight.NoActionBar">
+    <!-- 窗口与背景 -->
+    <item name="android:windowBackground">@color/window_background</item>
+    <item name="android:colorBackground">@color/window_background</item>
+    <item name="colorSurface">@color/surface</item>
+    <item name="colorSurfaceVariant">@color/surface_variant</item>
+
+    <!-- 品牌主色 -->
+    <item name="colorPrimary">@color/colorPrimary</item>
+    <item name="colorOnPrimary">@color/colorOnPrimary</item>
+    <item name="colorSecondary">@color/colorSecondary</item>
+
+    <!-- 文字 -->
+    <item name="android:textColorPrimary">@color/on_surface</item>
+    <item name="android:textColorSecondary">@color/on_surface_secondary</item>
+
+    <!-- 系统栏 -->
+    <item name="android:statusBarColor">@color/window_background</item>
+    <item name="android:navigationBarColor">@color/window_background</item>
+  </style>
+
+  <style name="AppTheme" parent="Base.AppTheme" />
+</resources>

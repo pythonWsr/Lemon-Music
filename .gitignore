@@ -1,0 +1,50 @@
+# ===== 构建输出与编译产物 =====
+**/build/
+*.apk
+*.aab
+*.aar
+*.ap_
+*.dex
+*.class
+
+# ===== Gradle 与本地配置 =====
+.gradle/
+gradle-app.setting
+local.properties
+
+# ===== IDE 与开发工具 =====
+.idea/
+*.iml
+.navigation/
+captures/
+.kotlin/
+
+# ===== 敏感信息与签名文件 =====
+*.jks
+*.keystore
+# 如团队需要共享调试签名，可取消下一行注释
+# !debug.keystore
+google-services.json
+
+# ===== 原生编译与缓存 =====
+.cxx/
+.externalNativeBuild/
+proguard/
+proguard-project.txt
+
+# ===== 日志与临时文件 =====
+*.log
+*.hprof
+*.swp
+*~
+*.orig
+*.rej
+
+# ===== 旧版 Eclipse 项目文件 =====
+.settings/
+.project
+.classpath
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db

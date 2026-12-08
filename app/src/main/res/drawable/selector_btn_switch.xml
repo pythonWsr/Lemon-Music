@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 开启状态（被选中）显示的图片 -->
+    <item android:state_checked="true" android:drawable="@drawable/ic_switch_true" />
+    <!-- 关闭状态（未选中）显示的图片 -->
+    <item android:state_checked="false" android:drawable="@drawable/ic_switch_furry" />
+</selector>

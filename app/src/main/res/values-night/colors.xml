@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== 品牌主色（夜间，提亮以保证对比度） ===== -->
+    <color name="colorPrimary">#FFD0BCFF</color>
+    <color name="colorPrimaryVariant">#FFBB86FC</color>
+    <color name="colorOnPrimary">#FF1C1B1F</color>
+    <color name="colorSecondary">#FF03DAC5</color>
+    <color name="colorSecondaryVariant">#FF018786</color>
+    <color name="colorOnSecondary">#FF000000</color>
+
+    <!-- ===== 分层背景（夜间 Material Dark：深灰非纯黑，越靠前越亮） ===== -->
+    <!-- 底层窗口 / 页面背景（深灰，非纯黑，阴影可见、浅色字不累眼） -->
+    <color name="window_background">#FF121212</color>
+    <!-- 卡片 / 普通表面 -->
+    <color name="surface">#FF1E1E1E</color>
+    <!-- 浮层面板：弹窗、半屏抽屉、顶部栏（比卡片更亮，靠前层靠亮度拉开层级） -->
+    <color name="surface_elevated">#FF2C2C2C</color>
+    <!-- 次级表面：列表槽位、按钮底 -->
+    <color name="surface_variant">#FF2A2624</color>
+
+    <!-- ===== 文字（夜间，对比度 ≥ 4.5:1） ===== -->
+    <color name="on_surface">#FFE8E6E3</color>
+    <color name="on_surface_secondary">#FFB0AAA6</color>
+
+    <!-- ===== 分割线 / 描边 ===== -->
+    <color name="divider">#1FFFFFFF</color>
+    <color name="card_stroke">#FFD0BCFF</color>
+
+    <!-- 图片压暗遮罩：深色页给白底图 / 封面压暗，避免发白发光 -->
+    <color name="image_overlay">#33000000</color>
+
+    <!-- ===== 旧别名（兼容既有代码与布局引用） ===== -->
+    <color name="background">@color/window_background</color>
+    <color name="text_primary">@color/on_surface</color>
+    <color name="text_secondary">@color/on_surface_secondary</color>
+</resources>

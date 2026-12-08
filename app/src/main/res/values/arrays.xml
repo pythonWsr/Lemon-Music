@@ -1,0 +1,7 @@
+<resources>
+    <string-array name="search_sources">
+        <item>网易云</item>
+        <item>酷狗</item>
+        <item>QQ音乐</item>
+    </string-array>
+</resources>

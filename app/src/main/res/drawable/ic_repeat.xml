@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="#FFFFFF">
+    <!-- 循环箭头（保持不变） -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M7,7h10v3l4,-4 -4,-4v3H5v6h2V7zM17,17H7v-3l-4,4 4,4v-3h12v-6h-2v4z" />
+    <!-- 列表横线（三条短横线） -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M9,10h6v0.5H9zM9,12h6v0.5H9zM9,14h6v0.5H9z" />
+</vector>

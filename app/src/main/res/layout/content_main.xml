@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/content_main_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="12dp">
+
+    <!-- 歌曲名称 -->
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/tv_song_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="未知歌曲"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="16dp" />
+
+    <!-- 速度控制行 -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_speed_down"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:text="-"
+            android:textSize="20sp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:cornerRadius="22dp"
+            app:strokeWidth="0dp"
+            style="@style/Widget.MaterialComponents.Button" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_speed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1.0x"
+            android:textSize="18sp"
+            android:layout_marginHorizontal="16dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_speed_up"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:text="+"
+            android:textSize="20sp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:cornerRadius="22dp"
+            app:strokeWidth="0dp"
+            style="@style/Widget.MaterialComponents.Button" />
+    </LinearLayout>
+
+    <!-- 进度条行 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_current_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textSize="13sp" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/slider"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="6dp"
+            android:valueFrom="0"
+            android:valueTo="100"
+            android:stepSize="1"
+            app:tickVisible="true"
+            app:trackColorActive="@color/colorPrimary"  
+            app:thumbRadius="12dp"
+            app:haloColor="@color/colorPrimary"
+            app:trackColorInactive="@color/colorPrimary" 
+            
+            app:thumbColor="@color/colorPrimary"  />
+            
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tv_total_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- 底部按钮行（高度调整至 48dp，增加垂直内边距） -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:layout_marginBottom="13dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_prev"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"       
+            android:minWidth="70dp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="8dp"       
+            app:icon="@drawable/ic_skip_prev"
+            app:iconSize="32dp"
+            app:iconTint="@color/colorOnPrimary"
+            android:gravity="center"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:cornerRadius="10dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_next"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"          
+            android:minWidth="70dp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="8dp"        
+            app:icon="@drawable/ic_skip_next"
+            app:iconSize="32dp"
+            app:iconTint="@color/colorOnPrimary"
+            android:gravity="center"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:layout_marginHorizontal="8dp"
+            app:cornerRadius="10dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_more"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"          
+            android:minWidth="70dp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="8dp"         
+            android:text="下载"
+            app:icon="@drawable/ic_download"
+            app:iconSize="28dp"
+            app:iconTint="@color/on_surface"
+            android:textSize="13sp"
+            android:gravity="center"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:cornerRadius="10dp" />
+    </LinearLayout>
+
+    <!-- 拖动手柄 -->
+    <View
+        android:id="@+id/drag_handle_list"
+        android:layout_width="match_parent"
+        android:layout_height="12dp"
+        android:background="@color/divider"
+        android:layout_marginBottom="2dp" />
+
+    <!-- 歌曲列表 -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_song_list"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:overScrollMode="never" />
+
+</LinearLayout>

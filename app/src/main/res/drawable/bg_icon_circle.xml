@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <!-- 使用淡淡的紫色，完美融入主题 -->
+    <solid android:color="#338B5CF6"/>
+</shape>
