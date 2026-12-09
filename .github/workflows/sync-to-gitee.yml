@@ -32,37 +32,15 @@ jobs:
       - name: Push to Gitee
         run: |
           git remote add gitee git@gitee.com:${{ secrets.GITEE_OWNER }}/${{ github.event.repository.name }}.git
-          git push gitee --all
-          git push gitee --tags
+          # 强制同步，防止两边有分叉
+          git push gitee --all --force
+          git push gitee --tags --force
 
-  # ---------- Release + 附件 ----------
+  # ---------- Release + 附件 (直接创建+重试，拒绝空等) ----------
   sync-release:
     if: github.event_name == 'release'
     runs-on: ubuntu-latest
     steps:
-      - name: Setup SSH for Gitee
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.GITEE_RSA_PRIVATE_KEY }}" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan gitee.com >> ~/.ssh/known_hosts
-
-      - name: Wait for tag on Gitee
-        env:
-          OWNER: ${{ secrets.GITEE_OWNER }}
-          REPO: ${{ github.event.repository.name }}
-          TAG: ${{ github.event.release.tag_name }}
-        run: |
-          for i in $(seq 1 12); do
-            # 用原生 git 查远程标签，比 API 靠谱一万倍
-            if git ls-remote --tags "git@gitee.com:$OWNER/$REPO.git" "refs/tags/$TAG" | grep -q "$TAG"; then
-              echo "tag ready"
-              exit 0
-            fi
-            echo "tag not ready, retry $i/12..."; sleep 15
-          done
-          echo "::error::tag $TAG not found on Gitee after 3 minutes"; exit 1
-
       - name: Sync release metadata and assets
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -74,7 +52,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          # 1. 读 GitHub Release 元信息
+          echo ">>> 1. 读取 GitHub Release 元信息"
           gh release view "$TAG" --repo "$GH_REPO" \
             --json name,body,isPrerelease > rel.json
           NAME=$(jq -r '.name // empty' rel.json)
@@ -82,36 +60,60 @@ jobs:
           BODY=$(jq -r '.body // ""' rel.json)
           PRE=$(jq -r '.isPrerelease' rel.json)
 
-          # 2. 查 Gitee 上是否已有同 tag 的 Release
+          echo ">>> 2. 查 Gitee 上是否已有同 tag 的 Release"
           RID=$(curl -s "https://gitee.com/api/v5/repos/$OWNER/$REPO/releases/tags/$TAG?access_token=$GITEE_TOKEN" \
             | jq -r '.id // empty')
 
-          # 3. 没有就创建
+          echo ">>> 3. 没有就循环尝试创建（最多等 100 秒）"
           if [ -z "$RID" ]; then
-            RESP=$(curl -s -X POST "https://gitee.com/api/v5/repos/$OWNER/$REPO/releases" \
-              -d "access_token=$GITEE_TOKEN" \
-              -d "tag_name=$TAG" \
-              --data-urlencode "name=$NAME" \
-              --data-urlencode "body=$BODY" \
-              -d "prerelease=$PRE")
-            RID=$(echo "$RESP" | jq -r '.id // empty')
+            for i in $(seq 1 10); do
+              RESP=$(curl -s -X POST "https://gitee.com/api/v5/repos/$OWNER/$REPO/releases" \
+                -d "access_token=$GITEE_TOKEN" \
+                -d "tag_name=$TAG" \
+                --data-urlencode "name=$NAME" \
+                --data-urlencode "body=$BODY" \
+                -d "prerelease=$PRE")
+              
+              RID=$(echo "$RESP" | jq -r '.id // empty')
+              
+              if [ -n "$RID" ]; then
+                echo "✅ created Gitee release id=$RID"
+                break
+              fi
+              
+              echo "创建失败，可能标签还没同步过去，重试 $i/10..."
+              # 打印报错原因，方便排查
+              echo "$RESP" | jq -r '.message // empty' || true
+              sleep 10
+            done
+            
             if [ -z "$RID" ]; then
-              echo "::error::create release failed: $RESP"; exit 1
+              echo "::error::等待 100 秒后依然无法创建 Release，请检查 Gitee 上是否有标签 $TAG 以及 Token 权限！"
+              echo "$RESP"
+              exit 1
             fi
-            echo "created Gitee release id=$RID"
           else
-            echo "Gitee release already exists id=$RID, skip create"
+            echo "✅ Gitee Release 已存在 id=$RID，跳过创建"
           fi
 
-          # 4. 下载附件并上传
+          echo ">>> 4. 下载附件并上传"
           mkdir -p ./dl
           gh release download "$TAG" --repo "$GH_REPO" --dir ./dl || true
           shopt -s nullglob
           for f in ./dl/*; do
-            echo "uploading: $(basename "$f")"
-            curl -s -X POST \
+            echo "正在上传: $(basename "$f")"
+            UPLOAD_RESP=$(curl -s -X POST \
               "https://gitee.com/api/v5/repos/$OWNER/$REPO/releases/$RID/attach_files" \
               -F "access_token=$GITEE_TOKEN" \
-              -F "file=@$f"
-            echo
+              -F "file=@$f")
+            
+            # 检查上传是否真的成功 (Gitee 上传成功会返回文件信息，失败会返回 message)
+            if echo "$UPLOAD_RESP" | jq -e '.message' > /dev/null 2>&1; then
+               echo "::error::附件上传失败: $(echo "$UPLOAD_RESP" | jq -r '.message')"
+               exit 1
+            else
+               echo "✅ 附件上传成功！"
+            fi
           done
+          
+          echo "🎉 全部同步完成！"
